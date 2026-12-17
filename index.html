@@ -149,7 +149,7 @@
 
   <footer>
     <div class="footer-brand"><span class="brand-mark">P</span><div><strong>PRINT SHOP</strong><small>Preserving moments, beautifully.</small></div></div>
-    <div class="footer-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#booking">Book Session</a><button id="adminBtn">Admin</button></div>
+    <div class="footer-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#booking">Book Session</a><button id="trackingBtn">Track Order</button><button id="adminBtn">Admin</button></div>
     <p>© 2026 Print Shop Studio</p>
   </footer>
 
@@ -158,7 +158,13 @@
     <div class="drawer-head"><h3>Your Bag</h3><button class="close-btn" data-close aria-label="Close">×</button></div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer">
+      <div class="coupon-row">
+        <input id="couponCode" type="text" placeholder="Coupon code" aria-label="Coupon code">
+        <button id="applyCoupon" type="button">Apply</button>
+      </div>
       <div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <div class="discount-line" id="discountLine" hidden><span>Discount</span><strong id="cartDiscount">-₹0</strong></div>
+      <div class="total-line"><span>Total</span><strong id="cartTotal">₹0</strong></div>
       <button class="btn btn-primary full" id="checkoutBtn">Proceed to payment</button>
     </div>
   </aside>
@@ -183,8 +189,28 @@
   <div class="modal" id="adminModal">
     <div class="modal-card admin-card">
       <button class="close-btn modal-close" data-close aria-label="Close">×</button>
-      <p class="eyebrow">STORE ADMIN</p><h3>Recent orders</h3>
+      <p class="eyebrow">STORE ADMIN</p>
+      <h3>Dashboard</h3>
+      <div class="admin-stats" id="adminStats"></div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-admin-tab="orders">Orders</button>
+        <button class="admin-tab" data-admin-tab="bookings">Bookings</button>
+        <button class="admin-tab" data-admin-tab="customers">Customers</button>
+      </div>
       <div id="adminOrders" class="admin-orders"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="trackingModal">
+    <div class="modal-card tracking-card">
+      <button class="close-btn modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">ORDER STATUS</p>
+      <h3>Track your order</h3>
+      <form id="trackingForm" class="tracking-form">
+        <input name="orderId" required placeholder="Enter order ID">
+        <button class="btn btn-primary" type="submit">Track</button>
+      </form>
+      <div id="trackingResult" class="tracking-result"></div>
     </div>
   </div>
 

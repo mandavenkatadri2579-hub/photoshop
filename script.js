@@ -7,6 +7,7 @@ const services = [
 
 const cart = JSON.parse(localStorage.getItem("printShopCart") || "[]");
 const apiUrl = window.PRINT_SHOP_API_URL || "";
+let activeCoupon = null;
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
@@ -31,11 +32,22 @@ function cartTotal() {
   return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 
+function discountedTotal() {
+  const subtotal = cartTotal();
+  if (!activeCoupon) return subtotal;
+  if (activeCoupon.type === "percent") return Math.max(0, Math.round(subtotal * (1 - activeCoupon.value / 100)));
+  return Math.max(0, subtotal - activeCoupon.value);
+}
+
 function saveAndRenderCart() {
   localStorage.setItem("printShopCart", JSON.stringify(cart));
   $("#cartCount").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
   $("#cartSubtotal").textContent = formatPrice(cartTotal());
-  $("#checkoutTotal").textContent = formatPrice(cartTotal());
+  const discount = cartTotal() - discountedTotal();
+  $("#discountLine").hidden = discount <= 0;
+  $("#cartDiscount").textContent = `-${formatPrice(discount)}`;
+  $("#cartTotal").textContent = formatPrice(discountedTotal());
+  $("#checkoutTotal").textContent = formatPrice(discountedTotal());
 
   $("#cartItems").innerHTML = cart.length ? cart.map((item, index) => `
     <div class="cart-item">
@@ -163,7 +175,7 @@ $("#checkoutBtn").addEventListener("click", () => {
 $("#checkoutForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const customer = Object.fromEntries(new FormData(event.target));
-  const total = cartTotal();
+  const total = discountedTotal();
 
   if (!apiUrl || apiUrl.includes("your-backend.example.com")) {
     completeDemoOrder(customer, total);
@@ -248,17 +260,93 @@ function completeOrder(customer, total) {
 $("#adminBtn").addEventListener("click", () => {
   const orders = JSON.parse(localStorage.getItem("printShopOrders") || "[]");
   const bookings = JSON.parse(localStorage.getItem("printShopBookings") || "[]");
-  $("#adminOrders").innerHTML = `
-    <div class="order-row"><strong>Bookings</strong><span>${bookings.length} requests</span><span></span></div>
-    ${orders.length ? orders.map((order) => `
+  const revenue = orders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+  $("#adminStats").innerHTML = `
+    <div class="stat-card"><strong>${orders.length}</strong><span>TOTAL ORDERS</span></div>
+    <div class="stat-card"><strong>${formatPrice(revenue)}</strong><span>TOTAL REVENUE</span></div>
+    <div class="stat-card"><strong>${bookings.length}</strong><span>BOOKINGS</span></div>
+  `;
+  renderAdminTab("orders");
+  $("#adminModal").classList.add("open");
+});
+
+function renderAdminTab(tab) {
+  const orders = JSON.parse(localStorage.getItem("printShopOrders") || "[]");
+  const bookings = JSON.parse(localStorage.getItem("printShopBookings") || "[]");
+  let rows = "";
+
+  if (tab === "orders") {
+    rows = orders.length ? orders.map((order) => `
       <div class="order-row">
         <strong>${order.id}</strong>
-        <span>${order.customer.name}</span>
+        <span>${order.customer.name} · ${order.customer.phone}</span>
         <span>${formatPrice(order.total)} · ${order.status}</span>
       </div>
-    `).join("") : `<div class="order-row"><span>No orders yet</span><span></span><span></span></div>`}
+    `).join("") : `<div class="order-row"><span>No orders yet</span><span></span><span></span></div>`;
+  } else if (tab === "bookings") {
+    rows = bookings.length ? bookings.map((booking) => `
+      <div class="order-row">
+        <strong>${booking.id}</strong>
+        <span>${booking.name} · ${booking.phone}</span>
+        <span>${booking.session} · ${booking.date}</span>
+      </div>
+    `).join("") : `<div class="order-row"><span>No bookings yet</span><span></span><span></span></div>`;
+  } else {
+    const customers = new Map();
+    orders.forEach((order) => customers.set(order.customer.phone, order.customer));
+    rows = customers.size ? [...customers.values()].map((customer) => `
+      <div class="order-row">
+        <strong>${customer.name}</strong>
+        <span>${customer.phone}</span>
+        <span>${customer.email}</span>
+      </div>
+    `).join("") : `<div class="order-row"><span>No customers yet</span><span></span><span></span></div>`;
+  }
+  $("#adminOrders").innerHTML = rows;
+}
+
+$$(".admin-tab").forEach((tab) => tab.addEventListener("click", () => {
+  $$(".admin-tab").forEach((item) => item.classList.remove("active"));
+  tab.classList.add("active");
+  renderAdminTab(tab.dataset.adminTab);
+}));
+
+$("#applyCoupon").addEventListener("click", () => {
+  const code = $("#couponCode").value.trim().toUpperCase();
+  const coupons = {
+    WELCOME10: { type: "percent", value: 10 },
+    PRINT100: { type: "fixed", value: 100 }
+  };
+  if (!coupons[code]) {
+    activeCoupon = null;
+    saveAndRenderCart();
+    return showToast("Invalid coupon code");
+  }
+  activeCoupon = coupons[code];
+  saveAndRenderCart();
+  showToast(`${code} coupon applied`);
+});
+
+$("#trackingBtn").addEventListener("click", () => $("#trackingModal").classList.add("open"));
+
+$("#trackingForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const orderId = new FormData(event.target).get("orderId").trim().toUpperCase();
+  const orders = JSON.parse(localStorage.getItem("printShopOrders") || "[]");
+  const order = orders.find((item) => item.id.toUpperCase() === orderId);
+  if (!order) {
+    $("#trackingResult").innerHTML = `<p>No order found. Check the order ID and try again.</p>`;
+    return;
+  }
+  $("#trackingResult").innerHTML = `
+    <div><strong>${order.id}</strong> · ${order.status}</div>
+    <div class="tracking-steps">
+      <div class="tracking-step done">Confirmed</div>
+      <div class="tracking-step done">Printing</div>
+      <div class="tracking-step">Dispatched</div>
+      <div class="tracking-step">Delivered</div>
+    </div>
   `;
-  $("#adminModal").classList.add("open");
 });
 
 $("#whatsappBtn").addEventListener("click", (event) => {
