@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ef5da8">
+  <title>Print Shop - Photo Printing & Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23ef5da8%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22white%22 font-family=%22Georgia%22>P</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">Free delivery on orders above ₹999 <span>•</span> Premium quality prints</div>
+
+  <header class="header">
+    <a class="brand" href="#" aria-label="Print Shop home">
+      <span class="brand-mark">P</span>
+      <span><strong>PRINT SHOP</strong><small>PHOTO &amp; GIFT STUDIO</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a class="active" href="#home">Home</a>
+      <a href="#services">Print Services</a>
+      <a href="#customize">Customize</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Book Studio</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button>
+      <button class="icon-btn" id="accountBtn" aria-label="Account">♙</button>
+      <button class="cart-button" id="cartBtn" aria-label="Open cart">
+        <span>Bag</span><span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">TURN MEMORIES INTO ART</p>
+        <h1>Every moment,<br><em>beautifully printed.</em></h1>
+        <p class="hero-copy">Premium photo prints, personalized gifts, and studio sessions — made with care, delivered to your door.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">Explore Prints <span>→</span></a>
+          <a class="text-link" href="#booking">Book a photo session <span>↗</span></a>
+        </div>
+        <div class="trust-row">
+          <div class="avatars">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="">
+          </div>
+          <div><strong>4.9 ★</strong><small>from 2,000+ happy customers</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="pink-panel"></div>
+        <div class="hero-card hero-card-main">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&h=1100&fit=crop" alt="Portrait print">
+        </div>
+        <div class="hero-card hero-card-back">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=760&fit=crop" alt="Printed wedding photo">
+        </div>
+        <div class="quality-badge"><span>✦</span><div><strong>Premium</strong><small>Archival quality</small></div></div>
+        <div class="hero-dots"></div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-heading">
+        <div><p class="eyebrow">PRINT WITH LOVE</p><h2>Made for your moments</h2></div>
+        <div class="slider-controls"><button id="prevService" aria-label="Previous">←</button><button id="nextService" aria-label="Next">→</button></div>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section class="section customize" id="customize">
+      <div class="custom-preview">
+        <div class="preview-toolbar">
+          <button class="tool active" data-size="portrait">▯</button>
+          <button class="tool" data-size="square">□</button>
+          <button class="tool" data-size="landscape">▭</button>
+        </div>
+        <div class="photo-frame portrait" id="photoFrame">
+          <img id="previewImage" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&h=900&fit=crop" alt="Custom print preview">
+          <div class="frame-label">YOUR MEMORY</div>
+        </div>
+      </div>
+      <div class="custom-options">
+        <p class="eyebrow">CREATE YOUR PRINT</p>
+        <h2>Make it personal</h2>
+        <p>Upload your favorite photo and customize the perfect print.</p>
+        <label class="upload-box" for="photoUpload">
+          <span class="upload-icon">↑</span>
+          <span><strong>Upload photo</strong><small>JPEG, PNG or HEIC · Max 20 MB</small></span>
+          <input type="file" id="photoUpload" accept="image/jpeg,image/png,image/heic">
+        </label>
+        <div class="option-group">
+          <label>Print size</label>
+          <div class="size-options">
+            <button class="size-option" data-size="4x6" data-price="49">4×6"<small>₹49</small></button>
+            <button class="size-option active" data-size="5x7" data-price="99">5×7"<small>₹99</small></button>
+            <button class="size-option" data-size="8x10" data-price="249">8×10"<small>₹249</small></button>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Finish</label>
+          <div class="finish-options">
+            <button class="finish-option active" data-finish="Glossy">Glossy</button>
+            <button class="finish-option" data-finish="Matte">Matte</button>
+            <button class="finish-option" data-finish="Textured">Textured</button>
+          </div>
+        </div>
+        <button class="btn btn-primary full" id="addCustomBtn">Add custom print · <span id="customPrice">₹99</span></button>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="section-heading centered">
+        <p class="eyebrow">CUSTOMER GALLERY</p><h2>Moments we’ve printed</h2>
+      </div>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&h=700&fit=crop" alt="Wedding prints">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=700&h=700&fit=crop" alt="Family portrait">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700&h=700&fit=crop" alt="Family gallery">
+        <img src="https://images.unsplash.com/photo-1529634597503-139d3726fed5?w=700&h=700&fit=crop" alt="Couple print">
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="booking-image">
+        <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=1000&h=800&fit=crop" alt="Photography studio">
+      </div>
+      <form class="booking-form" id="bookingForm">
+        <p class="eyebrow">STUDIO BOOKING</p>
+        <h2>Let’s capture<br>your story</h2>
+        <div class="form-grid">
+          <label><span>Name</span><input name="name" required placeholder="Your name"></label>
+          <label><span>Phone</span><input name="phone" required pattern="[0-9+ -]{10,15}" placeholder="+91 98765 43210"></label>
+          <label><span>Session type</span><select name="session"><option>Portrait session</option><option>Wedding shoot</option><option>Family session</option><option>Product shoot</option></select></label>
+          <label><span>Preferred date</span><input name="date" type="date" required></label>
+        </div>
+        <button class="btn btn-primary full" type="submit">Request appointment <span>→</span></button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-mark">P</span><div><strong>PRINT SHOP</strong><small>Preserving moments, beautifully.</small></div></div>
+    <div class="footer-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#booking">Book Session</a><button id="adminBtn">Admin</button></div>
+    <p>© 2026 Print Shop Studio</p>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><h3>Your Bag</h3><button class="close-btn" data-close aria-label="Close">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <button class="btn btn-primary full" id="checkoutBtn">Proceed to payment</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <button class="close-btn modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">SECURE CHECKOUT</p>
+      <h3>Delivery details</h3>
+      <form id="checkoutForm">
+        <input name="name" required placeholder="Full name">
+        <input name="email" type="email" required placeholder="Email address">
+        <input name="phone" required placeholder="Phone number">
+        <textarea name="address" required placeholder="Complete delivery address"></textarea>
+        <div class="checkout-total"><span>Total</span><strong id="checkoutTotal">₹0</strong></div>
+        <button class="btn btn-primary full" type="submit">Pay securely with Razorpay</button>
+      </form>
+      <small class="payment-note">Payments are processed securely by Razorpay.</small>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal">
+    <div class="modal-card admin-card">
+      <button class="close-btn modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">STORE ADMIN</p><h3>Recent orders</h3>
+      <div id="adminOrders" class="admin-orders"></div>
+    </div>
+  </div>
+
+  <a class="whatsapp" id="whatsappBtn" href="#" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">◉</a>
+  <div class="toast" id="toast"></div>
+  <script>
+    window.PRINT_SHOP_API_URL = "https://your-backend.example.com";
+  </script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
